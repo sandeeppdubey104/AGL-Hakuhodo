@@ -1,0 +1,24 @@
+services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    ports: ["27017:27017"]
+    volumes: ["vehicle-data:/data/db"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  api:
+    build: ./server
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      MONGODB_URI: mongodb://mongo:27017/vehicle_catalog
+      ENABLE_GRAPHQL_PLAYGROUND: "false"
+    ports: ["4000:4000"]
+    depends_on:
+      mongo: { condition: service_healthy }
+volumes:
+  vehicle-data:

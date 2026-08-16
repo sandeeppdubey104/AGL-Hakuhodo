@@ -1,0 +1,19 @@
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: #162033;
+  background: #f4f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+* { box-sizing: border-box; }
+
+.hero-pattern {
+  background-color: #081a36;
+  background-image:
+    radial-gradient(circle at 78% 18%, rgba(77, 141, 255, 0.35), transparent 31%),
+    radial-gradient(circle at 13% 87%, rgba(48, 189, 167, 0.16), transparent 27%);
+}
